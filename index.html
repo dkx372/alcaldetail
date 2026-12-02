@@ -584,7 +584,6 @@ button{font:inherit}
         <h2 class="disp">Na Ipiranga, zona sul de São Paulo.</h2>
         <p class="addr">ALCA DETAIL ESTÉTICA AUTOMOTIVA PREMIUM</p>
         <p class="addr-lines">Rua Vergueiro, 8310<br>Ipiranga, São Paulo - SP<br>04272-300, Brasil</p>
-        <a class="btn btn-solid" data-maps>Como chegar <span class="arr">→</span></a>
       </div>
       <a class="map" data-maps aria-label="Abrir o endereço no Google Maps" data-reveal>
         <svg viewBox="0 0 500 400" preserveAspectRatio="none" aria-hidden="true">
@@ -619,11 +618,6 @@ button{font:inherit}
           <small>Instagram</small>
           <a class="link" href="https://www.instagram.com/alcadetail/" target="_blank" rel="noopener">@alcadetail</a>
           <span></span>
-        </div>
-        <div class="row">
-          <small>Endereço</small>
-          <strong>Rua Vergueiro, 8310 · Ipiranga, São Paulo - SP, 04272-300</strong>
-          <a class="tiny" data-maps>Como chegar</a>
         </div>
       </div>
     </div>
@@ -746,10 +740,12 @@ button{font:inherit}
      4,2–5,2 s  logo sai e a máscara horizontal revela o site */
   const intro = document.getElementById('intro');
   const EXIT_AT = 4200, GONE_AT = 5250;
+  let introDone = false;
   let seen = false;
   try { seen = sessionStorage.getItem('alca-intro') === '1'; } catch (e) {}
 
   if (seen || reduce) {
+    introDone = true;
     intro.classList.add('gone');
     root.classList.add('seen');
     root.style.setProperty('--intro-wait', '0.15s');
@@ -757,11 +753,11 @@ button{font:inherit}
     try { sessionStorage.setItem('alca-intro', '1'); } catch (e) {}
     root.classList.add('intro-run');
     const t1 = setTimeout(() => intro.classList.add('exit'), EXIT_AT);
-    const t2 = setTimeout(() => intro.classList.add('gone'), GONE_AT);
+    const t2 = setTimeout(() => { intro.classList.add('gone'); introDone = true; }, GONE_AT);
     intro.addEventListener('click', () => {
       clearTimeout(t1); clearTimeout(t2);
       intro.classList.add('exit');
-      setTimeout(() => intro.classList.add('gone'), 800);
+      setTimeout(() => { intro.classList.add('gone'); introDone = true; }, 800);
     });
   }
   setTimeout(() => document.getElementById('fab').classList.add('show'), seen || reduce ? 600 : GONE_AT + 100);
@@ -882,9 +878,15 @@ button{font:inherit}
     lb.classList.remove('open');
     if (lastFocus) lastFocus.focus();
   }
+  // Abre a galeria somente por um toque/clique real do visitante em uma fotografia,
+  // que começou e terminou sobre o mesmo item, e apenas após a entrada ter terminado.
+  let pressed = null;
+  grid.addEventListener('pointerdown', e => { pressed = e.target.closest('.g-item'); });
   grid.addEventListener('click', e => {
     const b = e.target.closest('.g-item');
-    if (b) openLb(Number(b.dataset.i));
+    if (!e.isTrusted || !b || b !== pressed || !introDone) return;
+    pressed = null;
+    openLb(Number(b.dataset.i));
   });
   document.getElementById('lbClose').addEventListener('click', closeLb);
   document.getElementById('lbPrev').addEventListener('click', () => show(cur - 1));
