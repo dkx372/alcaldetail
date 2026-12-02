@@ -1,0 +1,817 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>ALCA DETAIL Estética Automotiva</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Manrope:wght@300..700&display=swap">
+<style>
+/* Paleta: preto profundo, grafite, branco e vermelho automotivo (#E10600), usado com moderação.
+   Layout: títulos largos, composições assimétricas, linhas finas como estrutura. */
+:root{
+  --bg:#080808;
+  --panel:#151515;
+  --steel:#151515;
+  --metal:rgba(255,255,255,.55);
+  --fg:#ffffff;
+  --muted:rgba(255,255,255,.72);
+  --red:#E10600;
+  --red-dark:#a80400;
+  --line:rgba(255,255,255,.14);
+  --intro-wait:4.2s;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.65 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit}
+:focus-visible{outline:1px solid var(--fg);outline-offset:4px}
+
+.wrap{width:100%;max-width:1320px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));position:relative}
+.sec{padding-block:clamp(88px,13vw,172px)}
+.disp{font-family:Archivo,system-ui,sans-serif;font-stretch:115%;font-weight:600;letter-spacing:-.015em;line-height:1.02;text-wrap:balance;margin:0}
+.eyebrow{font:500 11px/1 Manrope,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--metal);display:flex;align-items:center;gap:14px;margin:0}
+.eyebrow::before{content:"";width:40px;height:1px;background:var(--red);opacity:.9}
+
+/* ---------- Animação de entrada (≈5 s) ---------- */
+.intro{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;overflow:hidden;cursor:pointer}
+.intro.exit{animation:wipe .75s .3s cubic-bezier(.7,0,.2,1) forwards}
+.intro.gone{display:none}
+.i-wrap{position:relative;display:flex;flex-direction:column;align-items:center;gap:clamp(18px,3vw,28px);padding:0 20px;text-align:center}
+.intro.exit .i-wrap{animation:fadeOut .5s ease forwards}
+.i-line{position:absolute;left:50%;top:50%;width:min(64vw,520px);height:1px;margin-left:calc(min(64vw,520px) / -2);margin-top:-1px;background:var(--red);transform:scaleX(0);transform-origin:center;animation:lineRun 1.5s .1s cubic-bezier(.6,0,.2,1) forwards}
+.i-mark-wrap{position:relative;width:clamp(96px,22vw,150px);aspect-ratio:1;overflow:hidden}
+.i-mark{width:100%;height:100%;display:block;overflow:visible}
+.i-mark path{fill:none;stroke-linecap:square;stroke-dasharray:100;stroke-dashoffset:100}
+.i-mark .m1{stroke:var(--fg);stroke-width:3.2;animation:drawIn 1.1s 1s cubic-bezier(.4,0,.2,1) forwards}
+.i-mark .m2{stroke:var(--red);stroke-width:3.2;animation:drawIn .6s 1.9s ease forwards}
+.i-mark .m3{stroke:var(--fg);stroke-opacity:.35;stroke-width:1;animation:drawIn .8s 1.2s ease forwards}
+.i-mark-wrap::after{content:"";position:absolute;top:0;bottom:0;left:-45%;width:34%;background:linear-gradient(90deg,transparent,rgba(225,6,0,.45),transparent);transform:skewX(-20deg);animation:sheen .8s 3.4s ease forwards;pointer-events:none}
+.i-name{display:flex;gap:.36em;align-items:baseline;font:700 clamp(24px,6.6vw,58px)/1 Archivo,sans-serif;font-stretch:125%;letter-spacing:.2em;margin:0;white-space:nowrap}
+.i-name .w-alca{color:var(--red);clip-path:inset(0 100% 0 0);animation:reveal .7s 2.2s cubic-bezier(.4,0,.2,1) forwards}
+.i-name .w-detail{color:var(--fg);clip-path:inset(0 100% 0 0);animation:reveal .7s 2.8s cubic-bezier(.4,0,.2,1) forwards}
+.i-tag{font:500 clamp(9px,1.6vw,11px)/1 Manrope,sans-serif;letter-spacing:.42em;color:var(--metal);text-transform:uppercase;margin:0;opacity:0;animation:fadeIn .6s 3.2s ease forwards}
+@keyframes lineRun{0%{transform:scaleX(0);opacity:1}55%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+@keyframes drawIn{to{stroke-dashoffset:0}}
+@keyframes sheen{to{left:110%}}
+@keyframes reveal{to{clip-path:inset(0 0 0 0)}}
+@keyframes fadeIn{to{opacity:1}}
+@keyframes fadeOut{to{opacity:0}}
+@keyframes wipe{to{clip-path:inset(0 0 0 100%)}}
+
+/* ---------- Ações e revelações do hero ---------- */
+@keyframes up{from{transform:translateY(110%)}to{transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fade{to{opacity:1}}
+@keyframes drop{0%{transform:translateY(-100%)}60%,100%{transform:translateY(100%)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes settle{from{transform:scale(1.06)}to{transform:scale(1)}}
+
+/* ---------- Cabeçalho ---------- */
+.head{position:fixed;top:0;left:0;right:0;z-index:50;padding-top:env(safe-area-inset-top,0px);transition:border-color .5s;border-bottom:1px solid transparent}
+.head::before{content:"";position:absolute;inset:0;background:rgba(8,8,8,.72);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);opacity:0;transition:opacity .6s ease;z-index:-1}
+.head.scrolled::before{opacity:1}
+.head.scrolled{border-color:var(--line)}
+.head .wrap{display:flex;align-items:center;justify-content:space-between;height:78px;gap:24px}
+.brand{display:flex;flex-direction:column;gap:7px;text-decoration:none}
+.brand b{font:700 14px/1 Archivo,sans-serif;font-stretch:125%;letter-spacing:.22em}
+.brand b i{font-style:normal;color:var(--red)}
+.brand small{font:500 8.5px/1 Manrope,sans-serif;letter-spacing:.32em;color:var(--metal)}
+.nav{display:flex;align-items:center;gap:30px}
+.nav a{font:500 11.5px/1 Manrope,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--fg);text-decoration:none;position:relative;padding:8px 0;opacity:.86}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.nav a:hover,.nav a.active{opacity:1}
+.nav a:hover::after,.nav a.active::after{transform:scaleX(1)}
+.nav-cta{display:none}
+.btn-head{display:inline-flex;align-items:center;min-height:42px;padding:0 22px;border-radius:999px;border:1px solid var(--red);background:var(--red);color:var(--fg);text-decoration:none;font:600 11px/1 Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;transition:background .4s,border-color .4s}
+.btn-head:hover{background:var(--red-dark);border-color:var(--red-dark)}
+.burger{display:none;position:relative;z-index:2;width:44px;height:44px;border:0;background:none;color:var(--fg);cursor:pointer;padding:0}
+.burger span{position:absolute;left:11px;right:11px;height:1px;background:currentColor;transition:transform .5s cubic-bezier(.2,.7,.2,1),top .5s}
+.burger span:nth-child(1){top:17px}
+.burger span:nth-child(2){top:26px}
+.burger[aria-expanded="true"] span:nth-child(1){top:21px;transform:rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){top:21px;transform:rotate(-45deg)}
+
+/* ---------- Botões ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:0 28px;border-radius:999px;border:1px solid var(--line);color:var(--fg);text-decoration:none;font:600 12px/1 Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;transition:background .45s,color .45s,border-color .45s,transform .45s cubic-bezier(.2,.7,.2,1);cursor:pointer;background:none}
+.btn:hover{border-color:rgba(255,255,255,.7);transform:translateY(-1px)}
+.btn .arr{display:inline-block;transition:transform .45s}
+.btn:hover .arr{transform:translateX(4px)}
+.btn-solid{background:var(--red);color:var(--fg);border-color:var(--red)}
+.btn-solid:hover{background:var(--red-dark);border-color:var(--red-dark);color:var(--fg)}
+.tiny{background:none;border:1px solid var(--line);color:var(--fg);border-radius:999px;min-height:38px;padding:0 16px;font:500 10.5px/1 Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:border-color .4s,color .4s;white-space:nowrap}
+.tiny:hover{border-color:rgba(255,255,255,.7)}
+
+/* ---------- Mídia e placeholders ---------- */
+.media{position:relative;overflow:hidden;border-radius:26px;background:var(--steel)}
+.media img,.media .ph{width:100%;height:100%;object-fit:cover;transition:transform 1.6s cubic-bezier(.2,.7,.2,1),filter 1.2s}
+.ph{position:relative;width:100%;height:100%;background:linear-gradient(160deg,#1a1a1a 0%,#151515 60%,#080808 100%);display:flex;align-items:flex-end;padding:18px;overflow:hidden}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.06) 50%,transparent 62%);transform:translateX(-30%);transition:transform 1.8s ease}
+.ph span{position:relative;font:500 10.5px/1.4 Manrope,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--metal)}
+.media:hover .ph,.media:hover img{transform:scale(1.04);filter:brightness(1.08)}
+.media:hover .ph::after{transform:translateX(30%)}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero-media{position:absolute;inset:-6% -2%;z-index:-2;will-change:transform}
+.hero-media svg{position:absolute;right:-6%;bottom:12%;width:min(112%,1180px);height:auto;opacity:.9}
+.hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-media .shine{stroke-dasharray:1300;stroke-dashoffset:1300;animation:draw 3.4s calc(var(--intro-wait) + .4s) cubic-bezier(.4,0,.2,1) forwards}
+.intro-run .hero-media svg{animation:settle 1.8s var(--intro-wait) cubic-bezier(.2,.7,.2,1) both}
+.hero-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,8,8,.94) 0%,rgba(8,8,8,.62) 42%,rgba(8,8,8,.15) 100%),linear-gradient(0deg,rgba(8,8,8,.92) 0%,rgba(8,8,8,0) 42%)}
+.hero-body{padding-top:150px;padding-bottom:clamp(110px,17vh,170px);max-width:860px}
+.hero h1{font-size:clamp(44px,7.2vw,112px);margin:26px 0 0}
+.ln{display:block;overflow:hidden;padding-bottom:.07em;margin-bottom:-.07em}
+.ln>span{display:inline-block;transform:translateY(110%);animation:up 1.2s cubic-bezier(.2,.7,.2,1) calc(var(--intro-wait) + var(--d,0s)) forwards}
+.hero .lead{font-size:clamp(16px,1.45vw,19px);color:var(--muted);max-width:44ch;margin:30px 0 42px;opacity:0;animation:rise 1.1s cubic-bezier(.2,.7,.2,1) calc(var(--intro-wait) + .55s) forwards}
+.hero .eyebrow{opacity:0;animation:fade 1s calc(var(--intro-wait) + .2s) ease forwards}
+.hero .actions{opacity:0;animation:rise 1.1s cubic-bezier(.2,.7,.2,1) calc(var(--intro-wait) + .8s) forwards}
+.actions{display:flex;flex-wrap:wrap;gap:14px}
+.cue{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:12px;font:500 9.5px/1 Manrope,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:var(--metal)}
+.cue i{position:relative;width:1px;height:52px;background:rgba(255,255,255,.18);overflow:hidden}
+.cue i::after{content:"";position:absolute;inset:0;background:var(--red);animation:drop 3.2s ease-in-out infinite}
+.hero-line{position:absolute;left:max(18px,env(safe-area-inset-left,0px));right:max(18px,env(safe-area-inset-right,0px));bottom:0;height:1px;background:linear-gradient(90deg,var(--red),transparent 40%)}
+
+/* ---------- Sobre ---------- */
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(44px,7vw,128px);align-items:center}
+.split .media{aspect-ratio:4/5}
+.split h2{font-size:clamp(38px,4.8vw,72px);margin:22px 0 28px}
+.split p{max-width:52ch;margin:0 0 20px;color:var(--muted)}
+.quote{margin-top:40px;padding-left:24px;border-left:1px solid var(--red);font-family:Archivo,sans-serif;font-stretch:108%;font-size:clamp(19px,1.8vw,24px);line-height:1.35;color:var(--fg)}
+.sobre .split .txt{order:2}
+.sobre .split .media{order:1}
+
+/* ---------- Serviços ---------- */
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px 60px;margin-bottom:clamp(56px,8vw,110px)}
+.sec-head h2{font-size:clamp(44px,6.4vw,104px);margin-top:20px}
+.sec-head p{max-width:40ch;color:var(--muted);margin:0}
+.svc{display:grid;grid-template-columns:7fr 5fr;gap:clamp(28px,5vw,88px);align-items:center;padding-block:clamp(46px,6vw,88px);border-top:1px solid var(--line)}
+.svc:last-child{border-bottom:1px solid var(--line)}
+.svc:nth-child(even) .media{order:2}
+.svc:nth-child(even) .svc-txt{order:1}
+.svc .media{aspect-ratio:4/3}
+.svc-n{font:300 13px/1 Archivo,sans-serif;font-stretch:110%;color:var(--red);letter-spacing:.1em}
+.svc h3{font-size:clamp(32px,3.6vw,54px);margin:18px 0 20px}
+.svc p{color:var(--muted);max-width:44ch;margin:0 0 34px}
+
+/* ---------- Galeria ---------- */
+.gal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(12px,2vw,28px)}
+.g-item{grid-column:span var(--span,6);position:relative;overflow:hidden;border-radius:22px;padding:0;border:0;background:var(--steel);cursor:zoom-in;display:block;min-width:0;text-align:left}
+.g-item .ph,.g-item img{transition:transform 1.4s cubic-bezier(.2,.7,.2,1),filter 1s}
+.g-item:hover .ph,.g-item:hover img{transform:scale(1.045);filter:brightness(1.08)}
+.g-item .ph{min-height:100%}
+
+/* ---------- Diferenciais ---------- */
+.valores{background:var(--panel);border-block:1px solid var(--line)}
+.valores h2{font-size:clamp(40px,5.6vw,88px);margin:22px 0 0;max-width:14ch}
+.val-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(24px,3vw,44px);margin-top:clamp(56px,8vw,110px)}
+.val{border-top:1px solid var(--line);padding-top:28px;transition-delay:calc(var(--i,0)*120ms)}
+.val b{display:block;font:300 clamp(40px,4.4vw,64px)/1 Archivo,sans-serif;font-stretch:110%;color:var(--red);margin-bottom:34px}
+.val h3{font:600 20px/1.25 Archivo,sans-serif;font-stretch:108%;margin:0 0 12px}
+.val p{color:var(--muted);font-size:15px;margin:0}
+
+/* ---------- Chamada ---------- */
+.cta{position:relative;min-height:min(84vh,760px);display:flex;align-items:center;overflow:hidden;isolation:isolate}
+.cta-bg{position:absolute;inset:-9% 0;z-index:-2;background:var(--bg)}
+.cta-bg .ph,.cta-bg img{height:100%}
+.cta::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(8,8,8,.96),rgba(8,8,8,.55) 60%,rgba(8,8,8,.8))}
+.cta h2{font-size:clamp(44px,7vw,116px);margin:0 0 26px;max-width:14ch}
+.cta p{color:var(--muted);max-width:46ch;margin:0 0 42px;font-size:clamp(16px,1.4vw,19px)}
+
+/* ---------- Localização ---------- */
+.loc{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(44px,7vw,120px);align-items:center}
+.loc h2{font-size:clamp(40px,5vw,78px);margin:22px 0 40px}
+.addr{font:600 clamp(20px,2vw,26px)/1.35 Archivo,sans-serif;font-stretch:108%;margin:0 0 6px}
+.addr-lines{color:var(--muted);margin:0 0 40px;font-size:17px}
+.map{display:block;position:relative;aspect-ratio:5/4;border-radius:28px;overflow:hidden;border:1px solid var(--line);text-decoration:none;background-color:var(--bg);background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:56px 56px;transition:border-color .5s}
+.map:hover{border-color:rgba(255,255,255,.7)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:18px;height:18px;border-radius:50%;background:var(--red);box-shadow:0 0 0 10px rgba(225,6,0,.2),0 0 0 22px rgba(225,6,0,.07)}
+.pin-label{position:absolute;left:50%;top:calc(44% + 34px);transform:translateX(-50%);white-space:nowrap;font:600 11px/1 Archivo,sans-serif;font-stretch:120%;letter-spacing:.2em;color:var(--fg)}
+.map-foot{position:absolute;left:18px;right:18px;bottom:16px;display:flex;justify-content:space-between;gap:12px;font:500 10px/1.3 Manrope,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--metal)}
+
+/* ---------- Contato ---------- */
+.contato-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(44px,7vw,120px);align-items:start}
+.contato h2{font-size:clamp(40px,5vw,78px);margin:22px 0 26px}
+.contato-lead{color:var(--muted);max-width:40ch;margin:0 0 40px}
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:150px 1fr auto;gap:16px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line)}
+.row small{font:500 10.5px/1 Manrope,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--metal)}
+.row strong{font:600 clamp(17px,1.7vw,22px)/1.3 Archivo,sans-serif;font-stretch:108%;word-break:break-word;user-select:all}
+.row a.link{color:var(--fg);text-decoration:none;border-bottom:1px solid var(--red);padding-bottom:2px}
+.row a.link:hover{color:var(--red)}
+
+/* ---------- Rodapé ---------- */
+.foot{background:var(--bg);padding-top:clamp(70px,10vw,130px);overflow:hidden}
+.foot-mark{font:800 clamp(38px,11.4vw,236px)/.82 Archivo,sans-serif;font-stretch:125%;letter-spacing:-.02em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.16);white-space:nowrap;margin:0 0 clamp(56px,8vw,110px);user-select:none}
+.foot-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:40px clamp(30px,5vw,80px);padding-bottom:64px;border-top:1px solid var(--line);padding-top:48px}
+.foot-grid p{margin:0;color:var(--muted);max-width:30ch}
+.foot-grid .brand-line{font:700 14px/1.6 Archivo,sans-serif;font-stretch:125%;letter-spacing:.22em;margin:0 0 14px}
+.foot-grid .brand-line small{display:block;font:500 9px/1 Manrope,sans-serif;letter-spacing:.3em;color:var(--metal);margin-top:8px}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.foot li a{color:var(--muted);text-decoration:none;font-size:15px;transition:color .4s}
+.foot li a:hover{color:var(--red)}
+.foot-label{font:500 10px/1 Manrope,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--red);margin:0 0 18px}
+.copy-line{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:26px;border-top:1px solid var(--line);font-size:12.5px;color:var(--metal)}
+
+/* ---------- WhatsApp flutuante ---------- */
+.fab{position:fixed;z-index:40;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;background:var(--red);color:var(--fg);display:grid;place-items:center;text-decoration:none;opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1),background .4s;visibility:hidden}
+.fab.show{opacity:1;transform:none;visibility:visible}
+.fab:hover{background:var(--red-dark)}
+.fab svg{width:24px;height:24px}
+
+/* ---------- Visualização ampliada ---------- */
+.lb{position:fixed;inset:0;z-index:80;background:rgba(8,8,8,.96);display:grid;place-items:center;padding:20px;touch-action:pan-y}
+.lb-stage{width:min(92vw,1100px);height:min(72svh,820px);border-radius:22px;overflow:hidden;background:var(--steel)}
+.lb-stage .ph,.lb-stage img{width:100%;height:100%;object-fit:cover}
+.lb-btn{position:absolute;top:50%;width:52px;height:52px;margin-top:-26px;border-radius:50%;border:1px solid var(--line);background:rgba(8,8,8,.7);color:var(--fg);cursor:pointer;display:grid;place-items:center;font-size:22px;line-height:1;transition:border-color .4s,background .4s}
+.lb-btn:hover{border-color:var(--red);background:var(--red)}
+.lb-prev{left:max(16px,env(safe-area-inset-left,0px))}
+.lb-next{right:max(16px,env(safe-area-inset-right,0px))}
+.lb-close{position:absolute;top:max(16px,env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(8,8,8,.7);color:var(--fg);cursor:pointer;font-size:24px;line-height:1;transition:background .4s}
+.lb-close:hover{background:var(--red)}
+.lb-count{position:absolute;bottom:max(22px,env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);font:500 11px/1 Manrope,sans-serif;letter-spacing:.24em;color:var(--muted)}
+
+/* ---------- Revelação por rolagem (somente com JavaScript) ---------- */
+.js [data-reveal]{transform:translateY(26px);transition:transform 1.1s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*110ms)}
+.js [data-reveal].in{transform:none}
+.js .split .media[data-reveal]{transform:translateX(-30px)}
+.js .sobre .split .media[data-reveal]{transform:translateX(30px)}
+.js .split .media[data-reveal].in{transform:none}
+.js .split .txt[data-reveal]{transform:translateY(22px)}
+[data-parallax]{will-change:transform}
+
+/* ---------- Responsivo ---------- */
+@media (max-width:1100px){
+  .nav{gap:22px}
+  .nav a{font-size:10.5px;letter-spacing:.14em}
+  .btn-head{display:none}
+}
+@media (max-width:900px){
+  .burger{display:block}
+  .nav{position:fixed;inset:0;background:rgba(8,8,8,.97);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);flex-direction:column;justify-content:center;gap:22px;opacity:0;visibility:hidden;transition:opacity .55s ease,visibility .55s;padding:90px 24px 40px;z-index:1}
+  .nav.open{opacity:1;visibility:visible}
+  .nav a{font-size:18px;letter-spacing:.14em;padding:6px 0;transform:translateY(16px);opacity:0;transition:transform .7s cubic-bezier(.2,.7,.2,1),opacity .7s;transition-delay:calc(var(--i,0)*70ms + 120ms)}
+  .nav.open a{transform:none;opacity:1}
+  .nav a::after{display:none}
+  .nav-cta{display:inline-flex;margin-top:18px;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;background:var(--red);color:var(--fg)!important;font-size:12px!important;letter-spacing:.14em!important;text-transform:uppercase;font-weight:600}
+  .head .wrap{height:70px}
+  .split,.loc,.contato-grid{grid-template-columns:1fr}
+  .split .media,.sobre .split .media{order:1}
+  .sobre .split .txt{order:2}
+  .split .media{aspect-ratio:4/4}
+  .svc{grid-template-columns:1fr;gap:26px}
+  .svc:nth-child(even) .media,.svc:nth-child(even) .svc-txt{order:0}
+  .svc .media{aspect-ratio:4/3}
+  .val-grid{grid-template-columns:1fr 1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .foot-grid>div:first-child{grid-column:1/-1}
+  .hero-shade{background:linear-gradient(0deg,rgba(8,8,8,.97) 0%,rgba(8,8,8,.72) 55%,rgba(8,8,8,.4) 100%)}
+  .hero-media svg{opacity:.5;right:-38%;width:150%}
+  .map{aspect-ratio:4/3}
+}
+@media (max-width:720px){
+  .g-item{grid-column:1/-1!important}
+  .g-item.tall{aspect-ratio:4/5}
+  .row{grid-template-columns:1fr;gap:10px}
+  .row .tiny{justify-self:start}
+  .lb-btn{width:44px;height:44px;margin-top:-22px;font-size:20px}
+  .lb-prev{left:6px}.lb-next{right:6px}
+}
+@media (max-width:460px){
+  .val-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .actions .btn{flex:1 1 100%}
+  .split .media{aspect-ratio:4/5}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  .js [data-reveal]{transform:none}
+  .hero-media .shine{stroke-dashoffset:0}
+}
+</style>
+
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="i-line"></div>
+  <div class="i-wrap">
+    <div class="i-mark-wrap">
+      <svg class="i-mark" viewBox="0 0 120 120" aria-hidden="true">
+        <path class="m3" d="M4 104 H116" pathLength="100"/>
+        <path class="m1" d="M14 96 L60 18 L106 96" pathLength="100"/>
+        <path class="m2" d="M38 70 H82" pathLength="100"/>
+      </svg>
+    </div>
+    <p class="i-name" aria-label="ALCA DETAIL"><span class="w-alca">ALCA</span><span class="w-detail">DETAIL</span></p>
+    <p class="i-tag">Estética automotiva premium</p>
+  </div>
+</div>
+
+<header class="head" id="head">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="ALCA DETAIL, início">
+      <b><i>ALCA</i> DETAIL</b>
+      <small>ESTÉTICA AUTOMOTIVA PREMIUM</small>
+    </a>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#inicio" style="--i:0">Início</a>
+      <a href="#servicos" style="--i:1">Serviços</a>
+      <a href="#sobre" style="--i:2">Sobre</a>
+      <a href="#galeria" style="--i:3">Galeria</a>
+      <a href="#localizacao" style="--i:4">Localização</a>
+      <a href="#contato" style="--i:5">Contato</a>
+      <a class="nav-cta" data-wa="agendar" style="--i:6">Agendar pelo WhatsApp</a>
+    </nav>
+    <a class="btn-head" data-wa="inicial">Falar no WhatsApp</a>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <!-- Início -->
+  <section class="hero" id="inicio">
+    <div class="hero-media" data-parallax>
+      <svg viewBox="0 0 1200 560" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="gBody" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#1c1c1c"/>
+            <stop offset="1" stop-color="#000"/>
+          </linearGradient>
+          <linearGradient id="gShine" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+            <stop offset=".5" stop-color="#ffffff" stop-opacity=".95"/>
+            <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d="M250 412 L292 380 C344 322 418 292 560 282 L700 274 C790 270 838 254 898 242 C946 233 992 286 1034 310 L1116 332 C1160 342 1184 362 1184 396 L1184 412 Z" fill="url(#gBody)" stroke="#fff" stroke-opacity=".55" stroke-width="1.4"/>
+        <path d="M468 286 C518 256 580 244 660 240 L772 238 C828 240 860 250 896 274 Z" fill="#000" stroke="#fff" stroke-opacity=".55" stroke-width="1.2"/>
+        <path d="M250 412 H1184" stroke="#fff" stroke-width="1" opacity=".35"/>
+        <path class="shine" d="M300 352 C430 322 620 312 1000 344 C1080 352 1130 370 1160 390" stroke="url(#gShine)" stroke-width="2.2" stroke-linecap="round"/>
+        <g>
+          <circle cx="404" cy="414" r="66" fill="#000" stroke="#fff" stroke-opacity=".55" stroke-width="1.4"/>
+          <circle cx="404" cy="414" r="34" stroke="#fff" stroke-width="1" opacity=".6"/>
+        </g>
+        <g>
+          <circle cx="1000" cy="414" r="66" fill="#000" stroke="#fff" stroke-opacity=".55" stroke-width="1.4"/>
+          <circle cx="1000" cy="414" r="34" stroke="#fff" stroke-width="1" opacity=".6"/>
+        </g>
+      </svg>
+      <!-- Para usar uma fotografia real, preencha CFG.heroImg no script abaixo. -->
+    </div>
+    <div class="hero-shade"></div>
+    <div class="wrap hero-body">
+      <p class="eyebrow">Estética automotiva premium</p>
+      <h1 class="disp">
+        <span class="ln" style="--d:0s"><span>Seu carro merece</span></span>
+        <span class="ln" style="--d:.14s"><span>um cuidado extraordinário.</span></span>
+      </h1>
+      <p class="lead">Estética automotiva premium, com atenção aos detalhes e cuidado em cada etapa.</p>
+      <div class="actions">
+        <a class="btn" href="#servicos">Conheça nossos serviços <span class="arr">→</span></a>
+        <a class="btn btn-solid" data-wa="agendar">Agende pelo WhatsApp</a>
+      </div>
+    </div>
+    <div class="cue" aria-hidden="true"><i></i>Role</div>
+    <div class="hero-line" aria-hidden="true"></div>
+  </section>
+
+  <!-- Sobre -->
+  <section class="sec sobre" id="sobre">
+    <div class="wrap split">
+      <div class="media" data-reveal>
+        <div class="ph" role="img" aria-label="Fotografia a substituir: profissional trabalhando na pintura de um veículo"><span>Fotografia · profissional na pintura</span></div>
+      </div>
+      <div class="txt" data-reveal>
+        <p class="eyebrow">Sobre a ALCA DETAIL</p>
+        <h2 class="disp">Mais do que estética. Cuidado em cada detalhe.</h2>
+        <p>Na ALCA DETAIL, cada veículo recebe atenção especial. Nosso trabalho é dedicado a valorizar a aparência do seu carro, respeitando suas características e buscando um acabamento impecável em cada etapa.</p>
+        <p class="quote">Precisão, técnica e dedicação para quem valoriza o próprio veículo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Serviços -->
+  <section class="sec" id="servicos">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <div>
+          <p class="eyebrow">Serviços</p>
+          <h2 class="disp">Cada etapa, do início ao acabamento.</h2>
+        </div>
+        <p>Cada serviço é conduzido conforme as características do veículo. Solicite informações sobre o que o seu carro precisa.</p>
+      </div>
+
+      <article class="svc" data-reveal>
+        <div class="media"><div class="ph" role="img" aria-label="Fotografia a substituir: lavagem detalhada"><span>Fotografia · lavagem detalhada</span></div></div>
+        <div class="svc-txt">
+          <span class="svc-n">01</span>
+          <h3 class="disp">Lavagem detalhada</h3>
+          <p>Limpeza completa da carroceria e de suas áreas de difícil acesso, conduzida com cuidado para preservar a pintura.</p>
+          <a class="btn" data-wa="servico" data-service="Lavagem detalhada">Consultar serviço <span class="arr">→</span></a>
+        </div>
+      </article>
+
+      <article class="svc" data-reveal>
+        <div class="media"><div class="ph" role="img" aria-label="Fotografia a substituir: higienização interna"><span>Fotografia · higienização interna</span></div></div>
+        <div class="svc-txt">
+          <span class="svc-n">02</span>
+          <h3 class="disp">Higienização interna</h3>
+          <p>Cuidado com bancos, tapeçarias, painéis e superfícies do interior, respeitando o material de cada acabamento.</p>
+          <a class="btn" data-wa="servico" data-service="Higienização interna">Consultar serviço <span class="arr">→</span></a>
+        </div>
+      </article>
+
+      <article class="svc" data-reveal>
+        <div class="media"><div class="ph" role="img" aria-label="Fotografia a substituir: polimento automotivo"><span>Fotografia · polimento automotivo</span></div></div>
+        <div class="svc-txt">
+          <span class="svc-n">03</span>
+          <h3 class="disp">Polimento automotivo</h3>
+          <p>Trabalho de correção e acabamento da pintura para recuperar brilho e uniformidade, avaliado caso a caso.</p>
+          <a class="btn" data-wa="servico" data-service="Polimento automotivo">Consultar serviço <span class="arr">→</span></a>
+        </div>
+      </article>
+
+      <article class="svc" data-reveal>
+        <div class="media"><div class="ph" role="img" aria-label="Fotografia a substituir: proteção da pintura"><span>Fotografia · proteção da pintura</span></div></div>
+        <div class="svc-txt">
+          <span class="svc-n">04</span>
+          <h3 class="disp">Proteção da pintura</h3>
+          <p>Aplicação de proteção para a pintura, indicada conforme o estado e o uso do veículo.</p>
+          <a class="btn" data-wa="servico" data-service="Proteção da pintura">Consultar serviço <span class="arr">→</span></a>
+        </div>
+      </article>
+
+      <article class="svc" data-reveal>
+        <div class="media"><div class="ph" role="img" aria-label="Fotografia a substituir: revitalização de pintura"><span>Fotografia · revitalização de pintura</span></div></div>
+        <div class="svc-txt">
+          <span class="svc-n">05</span>
+          <h3 class="disp">Revitalização de pintura</h3>
+          <p>Recuperação da aparência de pinturas desgastadas, com avaliação prévia de cada superfície.</p>
+          <a class="btn" data-wa="servico" data-service="Revitalização de pintura">Consultar serviço <span class="arr">→</span></a>
+        </div>
+      </article>
+
+      <article class="svc" data-reveal>
+        <div class="media"><div class="ph" role="img" aria-label="Fotografia a substituir: detalhamento automotivo"><span>Fotografia · detalhamento automotivo</span></div></div>
+        <div class="svc-txt">
+          <span class="svc-n">06</span>
+          <h3 class="disp">Detalhamento automotivo</h3>
+          <p>Trabalho completo de estética, reunindo as etapas necessárias para o acabamento de cada veículo.</p>
+          <a class="btn" data-wa="servico" data-service="Detalhamento automotivo">Consultar serviço <span class="arr">→</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Galeria -->
+  <section class="sec" id="galeria">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <div>
+          <p class="eyebrow">Galeria</p>
+          <h2 class="disp">Detalhes, processos e resultados.</h2>
+        </div>
+        <p>Toque em uma fotografia para ampliá-la e navegar entre as imagens.</p>
+      </div>
+      <div class="gal" id="grid"></div>
+    </div>
+  </section>
+
+  <!-- Diferenciais -->
+  <section class="sec valores" id="valores">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal>Valores da marca</p>
+      <h2 class="disp" data-reveal>Cada detalhe faz a diferença.</h2>
+      <div class="val-grid">
+        <div class="val" data-reveal style="--i:0"><b>01</b><h3>Atenção aos detalhes</h3><p>Cada etapa é observada antes de seguir para a próxima.</p></div>
+        <div class="val" data-reveal style="--i:1"><b>02</b><h3>Cuidado com cada veículo</h3><p>Cada carro recebe avaliação e tratamento próprios.</p></div>
+        <div class="val" data-reveal style="--i:2"><b>03</b><h3>Compromisso com a qualidade</h3><p>O acabamento é a prioridade, não uma exceção.</p></div>
+        <div class="val" data-reveal style="--i:3"><b>04</b><h3>Atendimento personalizado</h3><p>Uma conversa direta sobre o que o seu veículo precisa.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chamada -->
+  <section class="cta" id="agendar">
+    <div class="cta-bg" data-parallax>
+      <div class="ph" role="img" aria-label="Fotografia a substituir: veículo em tratamento escuro"><span>Fotografia de fundo · veículo</span></div>
+    </div>
+    <div class="wrap">
+      <p class="eyebrow" data-reveal>Agendamento</p>
+      <h2 class="disp" data-reveal>Seu próximo cuidado começa aqui.</h2>
+      <p data-reveal>Entre em contato com a ALCA DETAIL e descubra o cuidado ideal para o seu veículo.</p>
+      <div class="actions" data-reveal>
+        <a class="btn btn-solid" data-wa="agendar">Agendar pelo WhatsApp</a>
+        <a class="btn" href="#servicos">Consultar serviços <span class="arr">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Localização -->
+  <section class="sec" id="localizacao">
+    <div class="wrap loc">
+      <div data-reveal>
+        <p class="eyebrow">Localização</p>
+        <h2 class="disp">Na Ipiranga, zona sul de São Paulo.</h2>
+        <p class="addr">ALCA DETAIL ESTÉTICA AUTOMOTIVA PREMIUM</p>
+        <p class="addr-lines">Rua Vergueiro, 8310<br>Ipiranga, São Paulo - SP<br>04272-300, Brasil</p>
+        <a class="btn btn-solid" data-maps>Como chegar <span class="arr">→</span></a>
+      </div>
+      <a class="map" data-maps aria-label="Abrir o endereço no Google Maps" data-reveal>
+        <svg viewBox="0 0 500 400" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M-20 120 L520 170" stroke="#262626" stroke-width="10" fill="none"/>
+          <path d="M-20 300 L520 250" stroke="#262626" stroke-width="6" fill="none"/>
+          <path d="M210 -20 L250 420" stroke="#1c1c1c" stroke-width="14" fill="none"/>
+          <path d="M380 -20 L330 420" stroke="#1c1c1c" stroke-width="5" fill="none"/>
+        </svg>
+        <span class="pin" aria-hidden="true"></span>
+        <span class="pin-label">ALCA DETAIL</span>
+        <span class="map-foot"><span>Vergueiro, 8310</span><span>Abrir no Google Maps ↗</span></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Contato -->
+  <section class="sec contato" id="contato">
+    <div class="wrap contato-grid">
+      <div data-reveal>
+        <p class="eyebrow">Contato</p>
+        <h2 class="disp">Fale com a equipe.</h2>
+        <p class="contato-lead">Use o WhatsApp para verificar disponibilidade e tirar dúvidas sobre o cuidado ideal para o seu veículo.</p>
+        <a class="btn btn-solid" data-wa="inicial">Chamar no WhatsApp <span class="arr">→</span></a>
+      </div>
+      <div class="rows" data-reveal>
+        <div class="row">
+          <small>WhatsApp e telefone</small>
+          <strong>+55 11 93936-1599</strong>
+          <button class="tiny copy" id="copyBtn" type="button">Copiar número</button>
+        </div>
+        <div class="row">
+          <small>Instagram</small>
+          <a class="link" href="https://www.instagram.com/alcadetail/" target="_blank" rel="noopener">@alcadetail</a>
+          <span></span>
+        </div>
+        <div class="row">
+          <small>Endereço</small>
+          <strong>Rua Vergueiro, 8310 · Ipiranga, São Paulo - SP, 04272-300</strong>
+          <a class="tiny" data-maps>Como chegar</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot-mark" aria-hidden="true">ALCA DETAIL</p>
+    <div class="foot-grid">
+      <div>
+        <p class="brand-line">ALCA DETAIL<small>ESTÉTICA AUTOMOTIVA PREMIUM</small></p>
+        <p>Cuidado, precisão e atenção em cada detalhe.</p>
+      </div>
+      <nav aria-label="Rodapé">
+        <p class="foot-label">Navegação</p>
+        <ul>
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#galeria">Galeria</a></li>
+          <li><a href="#localizacao">Localização</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+      <div>
+        <p class="foot-label">Contato</p>
+        <ul>
+          <li><a data-wa="inicial">+55 11 93936-1599</a></li>
+          <li><a href="https://www.instagram.com/alcadetail/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a data-maps>Rua Vergueiro, 8310, Ipiranga<br>São Paulo - SP, 04272-300</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy-line">
+      <span>© 2026 ALCA DETAIL ESTÉTICA AUTOMOTIVA PREMIUM. Todos os direitos reservados.</span>
+    </div>
+  </div>
+</footer>
+
+<a class="fab" id="fab" data-wa="inicial" aria-label="Conversar pelo WhatsApp">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+    <path d="M4 19.5 5.6 15.6A8.5 8.5 0 1 1 8.4 18.4L4 19.5Z"/>
+    <path d="M9 10.2h6M9 13.4h3.6" stroke-linecap="round"/>
+  </svg>
+</a>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Galeria ampliada">
+  <button class="lb-close" id="lbClose" aria-label="Fechar">×</button>
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="Anterior">‹</button>
+  <div class="lb-stage" id="lbStage"></div>
+  <button class="lb-btn lb-next" id="lbNext" aria-label="Próxima">›</button>
+  <span class="lb-count" id="lbCount"></span>
+</div>
+
+<script>
+(function(){
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const root = document.documentElement;
+  root.classList.add('js');
+
+  /* ===== Configuração. Substitua os caminhos por fotografias reais autorizadas. ===== */
+  const CFG = {
+    wa: '5511939361599',
+    address: 'Rua Vergueiro, 8310, Ipiranga, São Paulo - SP, 04272-300, Brasil',
+    heroImg: '',  // ex.: 'fotos/hero.jpg'
+    gallery: [
+      { label: 'Detalhe de reflexo na pintura', span: 7, ratio: '4 / 5', src: '' },
+      { label: 'Processo de polimento', span: 5, ratio: '3 / 2', src: '' },
+      { label: 'Interior automotivo', span: 5, ratio: '4 / 5', src: '' },
+      { label: 'Resultado final', span: 7, ratio: '16 / 10', src: '' },
+      { label: 'Antes e depois', span: 12, ratio: '21 / 9', src: '' }
+    ]
+  };
+
+  const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(CFG.address);
+  const waUrl = t => 'https://wa.me/' + CFG.wa + '?text=' + encodeURIComponent(t);
+  const MSG = {
+    inicial: 'Olá! Conheci a ALCA DETAIL pelo site e gostaria de saber mais sobre os serviços de estética automotiva.',
+    agendar: 'Olá! Gostaria de verificar a disponibilidade para agendar um serviço para meu veículo.',
+    servico: s => 'Olá! Gostaria de consultar informações sobre o serviço de ' + s + '.'
+  };
+
+  document.querySelectorAll('[data-wa]').forEach(a => {
+    const k = a.dataset.wa;
+    const text = k === 'servico' ? MSG.servico(a.dataset.service) : MSG[k];
+    a.href = waUrl(text);
+    a.target = '_blank';
+    a.rel = 'noopener';
+  });
+  document.querySelectorAll('[data-maps]').forEach(a => {
+    a.href = mapsUrl;
+    a.target = '_blank';
+    a.rel = 'noopener';
+  });
+
+  function media(src, label, ratio){
+    if (src) return '<img src="' + src + '" alt="' + label + '" loading="lazy" decoding="async">';
+    return '<div class="ph" role="img" aria-label="' + label + '"' + (ratio ? ' style="aspect-ratio:' + ratio + '"' : '') + '><span>' + label + '</span></div>';
+  }
+
+  if (CFG.heroImg) {
+    document.querySelector('.hero-media').insertAdjacentHTML('afterbegin', '<img src="' + CFG.heroImg + '" alt="" decoding="async">');
+  }
+
+  // Galeria
+  const grid = document.getElementById('grid');
+  grid.innerHTML = CFG.gallery.map((g, i) =>
+    '<button class="g-item" type="button" data-i="' + i + '" style="--span:' + g.span + ';--i:' + (i % 2) + '" data-reveal aria-label="Ampliar: ' + g.label + '">' +
+    '<span style="display:block;height:100%;aspect-ratio:' + g.ratio + '">' + media(g.src, g.label, '') + '</span>' +
+    '</button>'
+  ).join('');
+
+  /* ===== Animação de entrada (≈5 s) =====
+     0–1,0 s  linha vermelha percorre o centro
+     1,0–2,2 s  símbolo é traçado
+     2,2–3,4 s  ALCA e DETAIL são revelados
+     3,2 s  descritor
+     3,4–4,2 s  brilho discreto percorre o símbolo
+     4,2–5,2 s  logo sai e a máscara horizontal revela o site */
+  const intro = document.getElementById('intro');
+  const EXIT_AT = 4200, GONE_AT = 5250;
+  let seen = false;
+  try { seen = sessionStorage.getItem('alca-intro') === '1'; } catch (e) {}
+
+  if (seen || reduce) {
+    intro.classList.add('gone');
+    root.classList.add('seen');
+    root.style.setProperty('--intro-wait', '0.15s');
+  } else {
+    try { sessionStorage.setItem('alca-intro', '1'); } catch (e) {}
+    root.classList.add('intro-run');
+    const t1 = setTimeout(() => intro.classList.add('exit'), EXIT_AT);
+    const t2 = setTimeout(() => intro.classList.add('gone'), GONE_AT);
+    intro.addEventListener('click', () => {
+      clearTimeout(t1); clearTimeout(t2);
+      intro.classList.add('exit');
+      setTimeout(() => intro.classList.add('gone'), 800);
+    });
+  }
+  setTimeout(() => document.getElementById('fab').classList.add('show'), seen || reduce ? 600 : GONE_AT + 100);
+
+  /* ===== Cabeçalho e menu ===== */
+  const head = document.getElementById('head');
+  const burger = document.getElementById('burger');
+  const nav = document.getElementById('nav');
+  function setMenu(open){
+    nav.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+  }
+  burger.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+  const navLinks = [...nav.querySelectorAll('a[href^="#"]')];
+  const secs = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const spy = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id));
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  secs.forEach(s => spy.observe(s));
+
+  /* ===== Rolagem: estado do cabeçalho e parallax suave ===== */
+  const para = [...document.querySelectorAll('[data-parallax]')];
+  let ticking = false;
+  function onScroll(){
+    head.classList.toggle('scrolled', window.scrollY > 40);
+    if (!reduce) {
+      para.forEach(el => {
+        const r = el.closest('section').getBoundingClientRect();
+        if (r.bottom < 0 || r.top > innerHeight) return;
+        const p = (r.top + r.height / 2 - innerHeight / 2) * -0.08;
+        el.style.transform = 'translate3d(0,' + p.toFixed(1) + 'px,0)';
+      });
+    }
+    ticking = false;
+  }
+  window.addEventListener('scroll', () => {
+    if (!ticking) { requestAnimationFrame(onScroll); ticking = true; }
+  }, { passive: true });
+  onScroll();
+
+  /* ===== Revelação ao entrar na tela ===== */
+  const revealEls = [...document.querySelectorAll('[data-reveal]')];
+  if ('IntersectionObserver' in window && !reduce) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('in'));
+  }
+
+  /* ===== Visualização ampliada da galeria ===== */
+  const items = CFG.gallery;
+  const lb = document.getElementById('lb');
+  const stage = document.getElementById('lbStage');
+  const count = document.getElementById('lbCount');
+  let cur = 0;
+  let lastFocus = null;
+  function show(i){
+    const n = items.length;
+    cur = (i + n) % n;
+    const g = items[cur];
+    stage.innerHTML = media(g.src, g.label, '');
+    count.textContent = (cur + 1) + ' / ' + n;
+  }
+  function openLb(i){
+    lastFocus = document.activeElement;
+    show(i);
+    lb.hidden = false;
+    document.getElementById('lbClose').focus();
+  }
+  function closeLb(){
+    lb.hidden = true;
+    if (lastFocus) lastFocus.focus();
+  }
+  grid.addEventListener('click', e => {
+    const b = e.target.closest('.g-item');
+    if (b) openLb(Number(b.dataset.i));
+  });
+  document.getElementById('lbClose').addEventListener('click', closeLb);
+  document.getElementById('lbPrev').addEventListener('click', () => show(cur - 1));
+  document.getElementById('lbNext').addEventListener('click', () => show(cur + 1));
+  lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', e => {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') closeLb();
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+  let tx = null;
+  lb.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', e => {
+    if (tx === null) return;
+    const dx = e.changedTouches[0].clientX - tx;
+    if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+    tx = null;
+  });
+
+  /* ===== Copiar número ===== */
+  const copyBtn = document.getElementById('copyBtn');
+  copyBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText('+55 11 93936-1599');
+      copyBtn.textContent = 'Número copiado';
+    } catch (err) {
+      copyBtn.textContent = 'Selecione o número';
+    }
+    setTimeout(() => { copyBtn.textContent = 'Copiar número'; }, 2200);
+  });
+})();
+</script>
