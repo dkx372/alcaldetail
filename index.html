@@ -113,10 +113,22 @@ button{font:inherit}
 /* ---------- Hero ---------- */
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
 .hero-media{position:absolute;inset:-6% -2%;z-index:-2;will-change:transform}
-.hero-media svg{position:absolute;right:-6%;bottom:12%;width:min(112%,1180px);height:auto;opacity:.9}
 .hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease}
+.slide.active{opacity:1}
+.slide svg{position:absolute;inset:0;width:100%;height:100%;transform:scale(1);transition:transform 6s linear}
+.slide.active svg{transform:scale(1.06)}
+.slide.car svg{inset:auto;right:-6%;bottom:12%;width:min(112%,1180px);height:auto;opacity:.9}
+.hero-ctrl{position:absolute;right:max(18px,env(safe-area-inset-right,0px));bottom:clamp(36px,6vh,56px);z-index:2;display:flex;align-items:center;gap:22px}
+.hero-dots{display:flex;gap:10px;align-items:center}
+.hero-dot{position:relative;width:26px;height:2px;border:0;padding:0;background:rgba(255,255,255,.3);cursor:pointer;transition:background .4s,width .6s cubic-bezier(.2,.7,.2,1)}
+.hero-dot::before{content:"";position:absolute;inset:-12px 0}
+.hero-dot[aria-current="true"]{background:var(--red);width:44px}
+.hero-arrows{display:flex;gap:10px}
+.hero-arrow{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(8,8,8,.45);color:var(--fg);cursor:pointer;font-size:20px;line-height:1;display:grid;place-items:center;transition:border-color .4s,background .4s}
+.hero-arrow:hover{border-color:var(--red);background:var(--red)}
 .hero-media .shine{stroke-dasharray:1300;stroke-dashoffset:1300;animation:draw 3.4s calc(var(--intro-wait) + .4s) cubic-bezier(.4,0,.2,1) forwards}
-.intro-run .hero-media svg{animation:settle 1.8s var(--intro-wait) cubic-bezier(.2,.7,.2,1) both}
+.intro-run .slide.car svg{animation:settle 1.8s var(--intro-wait) cubic-bezier(.2,.7,.2,1) backwards}
 .hero-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,8,8,.94) 0%,rgba(8,8,8,.62) 42%,rgba(8,8,8,.15) 100%),linear-gradient(0deg,rgba(8,8,8,.92) 0%,rgba(8,8,8,0) 42%)}
 .hero-body{padding-top:150px;padding-bottom:clamp(110px,17vh,170px);max-width:860px}
 .hero h1{font-size:clamp(44px,7.2vw,112px);margin:26px 0 0}
@@ -220,7 +232,8 @@ button{font:inherit}
 .fab svg{width:24px;height:24px}
 
 /* ---------- Visualização ampliada ---------- */
-.lb{position:fixed;inset:0;z-index:80;background:rgba(8,8,8,.96);display:grid;place-items:center;padding:20px;touch-action:pan-y}
+.lb{position:fixed;inset:0;z-index:80;background:rgba(8,8,8,.96);display:none;place-items:center;padding:20px;touch-action:pan-y}
+.lb.open{display:grid}
 .lb-stage{width:min(92vw,1100px);height:min(72svh,820px);border-radius:22px;overflow:hidden;background:var(--steel)}
 .lb-stage .ph,.lb-stage img{width:100%;height:100%;object-fit:cover}
 .lb-btn{position:absolute;top:50%;width:52px;height:52px;margin-top:-26px;border-radius:50%;border:1px solid var(--line);background:rgba(8,8,8,.7);color:var(--fg);cursor:pointer;display:grid;place-items:center;font-size:22px;line-height:1;transition:border-color .4s,background .4s}
@@ -266,7 +279,8 @@ button{font:inherit}
   .foot-grid{grid-template-columns:1fr 1fr}
   .foot-grid>div:first-child{grid-column:1/-1}
   .hero-shade{background:linear-gradient(0deg,rgba(8,8,8,.97) 0%,rgba(8,8,8,.72) 55%,rgba(8,8,8,.4) 100%)}
-  .hero-media svg{opacity:.5;right:-38%;width:150%}
+  .slide.car svg{opacity:.5;right:-38%;width:150%}
+  .cue{display:none}
   .map{aspect-ratio:4/3}
 }
 @media (max-width:720px){
@@ -332,6 +346,7 @@ button{font:inherit}
   <!-- Início -->
   <section class="hero" id="inicio">
     <div class="hero-media" data-parallax>
+      <div class="slide car active">
       <svg viewBox="0 0 1200 560" fill="none" aria-hidden="true">
         <defs>
           <linearGradient id="gBody" x1="0" y1="0" x2="0" y2="1">
@@ -357,6 +372,48 @@ button{font:inherit}
           <circle cx="1000" cy="414" r="34" stroke="#fff" stroke-width="1" opacity=".6"/>
         </g>
       </svg>
+      </div>
+      <div class="slide">
+        <svg viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="gRef" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#000"/>
+              <stop offset=".45" stop-color="#2b2b2b"/>
+              <stop offset=".55" stop-color="#fff" stop-opacity=".95"/>
+              <stop offset=".65" stop-color="#2b2b2b"/>
+              <stop offset="1" stop-color="#000"/>
+            </linearGradient>
+          </defs>
+          <rect width="1200" height="560" fill="#080808"/>
+          <path d="M-40 120 C300 60 520 210 760 150 S1100 40 1240 110 L1240 560 L-40 560 Z" fill="url(#gRef)" opacity=".9"/>
+          <path d="M-40 260 C260 190 520 330 780 270 S1120 190 1240 250" stroke="#fff" stroke-opacity=".35" stroke-width="1.2"/>
+          <path d="M-40 330 C300 270 560 400 820 340 S1120 280 1240 330" stroke="#fff" stroke-opacity=".2" stroke-width="1"/>
+          <path d="M-40 400 C320 350 600 460 860 400 S1140 360 1240 400" stroke="#E10600" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="slide">
+        <svg viewBox="0 0 800 800" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+          <defs>
+            <radialGradient id="gRim" cx=".5" cy=".5" r=".5">
+              <stop offset=".7" stop-color="#151515"/>
+              <stop offset="1" stop-color="#000"/>
+            </radialGradient>
+          </defs>
+          <rect width="800" height="800" fill="#080808"/>
+          <circle cx="560" cy="400" r="380" fill="url(#gRim)" stroke="#fff" stroke-opacity=".3" stroke-width="2"/>
+          <circle cx="560" cy="400" r="300" fill="#0b0b0b" stroke="#fff" stroke-opacity=".18" stroke-width="2"/>
+          <circle cx="560" cy="400" r="340" fill="none" stroke="#E10600" stroke-width="16" stroke-linecap="round" stroke-dasharray="240 1200" transform="rotate(110 560 400)"/>
+          <g fill="#1c1c1c" stroke="#fff" stroke-opacity=".5" stroke-width="2">
+            <path d="M548 400 L552 120 L572 120 L576 400 Z"/>
+            <path d="M548 400 L552 120 L572 120 L576 400 Z" transform="rotate(72 560 400)"/>
+            <path d="M548 400 L552 120 L572 120 L576 400 Z" transform="rotate(144 560 400)"/>
+            <path d="M548 400 L552 120 L572 120 L576 400 Z" transform="rotate(216 560 400)"/>
+            <path d="M548 400 L552 120 L572 120 L576 400 Z" transform="rotate(288 560 400)"/>
+          </g>
+          <circle cx="560" cy="400" r="54" fill="#000" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
+        </svg>
+      </div>
+      <!-- Para usar fotografias reais, substitua os slides acima por <img> com object-fit: cover. -->
       <!-- Para usar uma fotografia real, preencha CFG.heroImg no script abaixo. -->
     </div>
     <div class="hero-shade"></div>
@@ -374,6 +431,17 @@ button{font:inherit}
     </div>
     <div class="cue" aria-hidden="true"><i></i>Role</div>
     <div class="hero-line" aria-hidden="true"></div>
+    <div class="hero-ctrl">
+      <div class="hero-dots">
+        <button class="hero-dot" type="button" aria-label="Fotografia 1" aria-current="true"></button>
+        <button class="hero-dot" type="button" aria-label="Fotografia 2" aria-current="false"></button>
+        <button class="hero-dot" type="button" aria-label="Fotografia 3" aria-current="false"></button>
+      </div>
+      <div class="hero-arrows">
+        <button class="hero-arrow" id="hPrev" type="button" aria-label="Fotografia anterior">‹</button>
+        <button class="hero-arrow" id="hNext" type="button" aria-label="Próxima fotografia">›</button>
+      </div>
+    </div>
   </section>
 
   <!-- Sobre -->
@@ -603,7 +671,7 @@ button{font:inherit}
   </svg>
 </a>
 
-<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Galeria ampliada">
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Galeria ampliada">
   <button class="lb-close" id="lbClose" aria-label="Fechar">×</button>
   <button class="lb-btn lb-prev" id="lbPrev" aria-label="Anterior">‹</button>
   <div class="lb-stage" id="lbStage"></div>
@@ -698,6 +766,40 @@ button{font:inherit}
   }
   setTimeout(() => document.getElementById('fab').classList.add('show'), seen || reduce ? 600 : GONE_AT + 100);
 
+  /* ===== Carrossel do hero: troca a cada 5 s, começa após a entrada ===== */
+  const slides = [...document.querySelectorAll('.slide')];
+  const dots = [...document.querySelectorAll('.hero-dot')];
+  const heroEl = document.querySelector('.hero');
+  let idx = 0, timer = null, started = false;
+  function go(i){
+    idx = (i + slides.length) % slides.length;
+    slides.forEach((s, k) => s.classList.toggle('active', k === idx));
+    dots.forEach((d, k) => d.setAttribute('aria-current', k === idx ? 'true' : 'false'));
+  }
+  function startAuto(){
+    if (reduce) return;
+    started = true;
+    clearInterval(timer);
+    timer = setInterval(() => go(idx + 1), 5000);
+  }
+  function manual(i){ go(i); if (started) startAuto(); }
+  document.getElementById('hPrev').addEventListener('click', () => manual(idx - 1));
+  document.getElementById('hNext').addEventListener('click', () => manual(idx + 1));
+  dots.forEach((d, k) => d.addEventListener('click', () => manual(k)));
+  let hx = null;
+  heroEl.addEventListener('touchstart', e => { hx = e.touches[0].clientX; }, { passive: true });
+  heroEl.addEventListener('touchend', e => {
+    if (hx === null) return;
+    const dx = e.changedTouches[0].clientX - hx;
+    if (Math.abs(dx) > 40) manual(idx + (dx < 0 ? 1 : -1));
+    hx = null;
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (!started) return;
+    if (document.hidden) clearInterval(timer); else startAuto();
+  });
+  setTimeout(startAuto, seen || reduce ? 300 : GONE_AT + 100);
+
   /* ===== Cabeçalho e menu ===== */
   const head = document.getElementById('head');
   const burger = document.getElementById('burger');
@@ -769,14 +871,15 @@ button{font:inherit}
     stage.innerHTML = media(g.src, g.label, '');
     count.textContent = (cur + 1) + ' / ' + n;
   }
+  // A galeria só abre por clique intencional em uma fotografia.
   function openLb(i){
     lastFocus = document.activeElement;
     show(i);
-    lb.hidden = false;
+    lb.classList.add('open');
     document.getElementById('lbClose').focus();
   }
   function closeLb(){
-    lb.hidden = true;
+    lb.classList.remove('open');
     if (lastFocus) lastFocus.focus();
   }
   grid.addEventListener('click', e => {
@@ -788,7 +891,7 @@ button{font:inherit}
   document.getElementById('lbNext').addEventListener('click', () => show(cur + 1));
   lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
   document.addEventListener('keydown', e => {
-    if (lb.hidden) return;
+    if (!lb.classList.contains('open')) return;
     if (e.key === 'Escape') closeLb();
     if (e.key === 'ArrowLeft') show(cur - 1);
     if (e.key === 'ArrowRight') show(cur + 1);
